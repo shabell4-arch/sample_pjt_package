@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.pkgstructure.modules.user.mapper.UserMapper">
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO tb_user (email, name, use_yn, reg_date)
+        VALUES (#{email}, #{name}, 'Y', #{regDate})
+    </insert>
+
+    <select id="selectById" resultType="User">
+        SELECT * FROM tb_user WHERE id = #{id}
+    </select>
+    
+    <select id="existsByEmail" resultType="boolean">
+        SELECT EXISTS(SELECT 1 FROM tb_user WHERE email = #{email})
+    </select>
+
+    <select id="selectByNameContaining" resultType="User">
+        SELECT * FROM tb_user WHERE name LIKE CONCAT('%', #{name}, '%')
+    </select>
+    
+    <select id="selectByUseYn" resultType="User">
+        SELECT * FROM tb_user WHERE use_yn = #{useYn}
+    </select>
+    
+    <select id="selectAll" resultType="User">
+        SELECT * FROM tb_user
+    </select>
+
+    <update id="update">
+        UPDATE tb_user
+        SET name = #{name}, 
+            use_yn = #{useYn}, 
+            mod_date = #{modDate}, 
+            modifier = #{modifier}
+        WHERE id = #{id}
+    </update>
+    
+    <select id="selectForCleanup" resultType="User">
+        SELECT * FROM tb_user 
+        WHERE use_yn = 'N' 
+          AND mod_date &lt; #{cutoffDate}
+    </select>
+    
+    <delete id="hardDelete">
+        DELETE FROM tb_user WHERE id = #{id}
+    </delete>
+
+</mapper>
